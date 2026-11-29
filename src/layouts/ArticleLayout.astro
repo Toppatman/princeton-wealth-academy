@@ -1,5 +1,11 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import {
+  siteUrl,
+  organizationId,
+  founderId,
+  personSchema
+} from '../data/structuredData';
 
 interface Reference {
   title: string;
@@ -31,8 +37,49 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-US
   year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
 }).format(date);
 const dateAttribute = (date: Date) => date.toISOString().slice(0, 10);
+
+const articleUrl = new URL(
+  Astro.url.pathname,
+  siteUrl
+).href;
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": `${articleUrl}#article`,
+
+  headline: title,
+  description: description,
+  url: articleUrl,
+
+  inLanguage: zh ? "zh-Hans" : "en",
+  articleSection: category,
+
+  datePublished: dateAttribute(published),
+  dateModified: dateAttribute(updated),
+
+  author: {
+    ...personSchema,
+    "@id": founderId
+  },
+
+  publisher: {
+    "@type": "Organization",
+    "@id": organizationId,
+    name: "Princeton Wealth Academy"
+  },
+
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": articleUrl
+  }
+};
 ---
-<BaseLayout title={title} description={description}>
+<BaseLayout
+  title={title}
+  description={description}
+  structuredData={articleSchema}
+>
   <article class="insight-article">
     <nav class="breadcrumbs" aria-label={zh ? '面包屑导航' : 'Breadcrumb'}>
       <a href={`${prefix}/insights/`}>{zh ? '金融洞察' : 'Insights'}</a>

@@ -3,15 +3,43 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/style.css';
 import { getSeoMetadata } from '../lib/seo';
+import StructuredData from '../components/StructuredData.astro';
+
+import {
+  organizationSchema,
+  personSchema
+} from '../data/structuredData';
 
 interface Props {
   title: string;
   description?: string;
+  structuredData?: Record<string, unknown>;
 }
 
-const { title, description } = Astro.props;
+const { title, description, structuredData } = Astro.props;
 const seo = await getSeoMetadata(Astro.url.pathname, title, description);
 const { isHome } = seo;
+const pathname = new URL(seo.canonical).pathname;
+
+const isFounderPage =
+  pathname === '/about/sharon-deng/' ||
+  pathname === '/zh/about/sharon-deng/';
+
+const profileSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: seo.canonical,
+  inLanguage: seo.language,
+  mainEntity: personSchema
+};
+
+const pageSchema =
+  structuredData ??
+  (isHome
+    ? organizationSchema
+    : isFounderPage
+      ? profileSchema
+      : undefined);
 ---
 
 <!doctype html>
@@ -25,6 +53,9 @@ const { isHome } = seo;
     {seo.alternateEnglish && <link rel="alternate" hreflang="en" href={seo.alternateEnglish} />}
     {seo.alternateChinese && <link rel="alternate" hreflang="zh-Hans" href={seo.alternateChinese} />}
     <title>{seo.pageTitle}</title>
+    {!seo.noindex && pageSchema && (
+      <StructuredData data={pageSchema} />
+    )}
   </head>
   <body class={isHome ? 'home-page' : undefined}>
     <a class="skip-link" href="#main-content">
