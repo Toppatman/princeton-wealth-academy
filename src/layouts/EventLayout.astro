@@ -1,6 +1,10 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
+import {
+  siteUrl,
+  organizationId
+} from '../data/structuredData';
 
 interface Props {
   event: CollectionEntry<'events'>;
@@ -34,9 +38,66 @@ const formattedDate = d.date
       year: 'numeric', month: 'long', day: 'numeric'
     }).format(d.date)
   : words.noDate;
+
+const eventUrl = new URL(
+  Astro.url.pathname,
+  siteUrl
+).href;
+
+const eventLocation = d.onlineEventUrl
+  ? {
+      "@type": "VirtualLocation",
+      url: d.onlineEventUrl
+    }
+  : d.location && d.venueAddress
+    ? {
+        "@type": "Place",
+        name: d.location,
+        address: d.venueAddress
+      }
+    : undefined;
+
+const eventSchema = d.date && eventLocation
+  ? {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "@id": `${eventUrl}#event`,
+
+      name: d.title,
+      description: d.description,
+      url: eventUrl,
+
+      startDate: d.date.toISOString().slice(0, 10),
+
+      inLanguage: zh ? "zh-Hans" : "en",
+
+      eventAttendanceMode: d.onlineEventUrl
+        ? "https://schema.org/OnlineEventAttendanceMode"
+        : "https://schema.org/OfflineEventAttendanceMode",
+
+      location: eventLocation,
+
+      ...(
+        ["Princeton Wealth Academy", "普林斯顿财富学院"]
+          .includes(d.hostedBy)
+          ? {
+              organizer: {
+                "@type": "Organization",
+                "@id": organizationId,
+                name: d.hostedBy
+              }
+            }
+          : {}
+      )
+    }
+  : undefined;
 ---
 
-<BaseLayout title={d.title} description={d.description}>
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  structuredData={eventSchema}
+>
   <article class="event-page">
     <a class="back" href={`${prefix}/events/`}>{words.back}</a>
     <header>
@@ -50,6 +111,23 @@ const formattedDate = d.date
         <dd>{d.date ? <time datetime={d.date.toISOString()}>{formattedDate}</time> : formattedDate}</dd>
       </div>
       <div><dt>{words.location}</dt><dd>{d.location ?? words.noLocation}</dd></div>
+      {d.venueAddress && (
+  <div>
+    <dt>{zh ? '地址' : 'Address'}</dt>
+    <dd>{d.venueAddress}</dd>
+  </div>
+)}
+
+{d.onlineEventUrl && (
+  <div>
+    <dt>{zh ? '活动链接' : 'Event link'}</dt>
+    <dd>
+      <a href={d.onlineEventUrl}>
+        {zh ? '查看活动' : 'View event'}
+      </a>
+    </dd>
+  </div>
+)}
       <div><dt>{words.presented}</dt><dd>{d.presentedBy}</dd></div>
       <div><dt>{words.hosted}</dt><dd>{d.hostedBy}</dd></div>
       {d.collaboration && <div><dt>{words.collaboration}</dt><dd>{d.collaboration}</dd></div>}

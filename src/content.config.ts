@@ -36,6 +36,8 @@ const events = defineCollection({
     description: z.string(),
     date: z.coerce.date().optional(),
     location: z.string().optional(),
+    venueAddress: z.string().optional(),
+    onlineEventUrl: z.string().url().optional(),
     presentedBy: z.string(),
     hostedBy: z.string(),
     collaboration: z.string().optional(),
