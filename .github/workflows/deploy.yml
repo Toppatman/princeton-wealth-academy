@@ -10,9 +10,17 @@ permissions:
   pages: write
   id-token: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
+    outputs:
+      urls: ${{ steps.changes.outputs.urls }}
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -20,13 +28,56 @@ jobs:
       - name: Build Astro website
         uses: withastro/action@v6
 
+      - name: Detect changed URLs
+        id: changes
+        continue-on-error: true
+        run: python3 scripts/indexnow-changes.py
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  indexnow:
+    name: Submit changed URLs to IndexNow
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    if: ${{ needs.build.outputs.urls != '' && needs.build.outputs.urls != '[]' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Notify IndexNow
+        env:
+          CHANGED_URLS: ${{ needs.build.outputs.urls }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+
+          urls = json.loads(os.environ["CHANGED_URLS"])
+
+          subprocess.run(
+              ["node", "scripts/indexnow.mjs", *urls],
+              check=True
+          )
+          PY
