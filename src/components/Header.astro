@@ -1,5 +1,7 @@
 ---
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
 
 const path = Astro.url.pathname;
 const isChinese = path === '/zh' || path.startsWith('/zh/');
@@ -25,7 +27,14 @@ const isCurrent = (href: string) =>
 ---
 <header class="site-header">
   <div class="brand">
-    <a href={isChinese ? '/zh/' : '/'}>Princeton Wealth Academy</a>
+    <a href="/" class="brand">
+      <Image
+        src={logo}
+        alt="Princeton Wealth Academy"
+        class="header-logo"
+        loading="eager"
+      />
+    </a>
   </div>
 
   <nav class="desktop-nav" aria-label={isChinese ? '主导航' : 'Main navigation'}>
@@ -133,4 +142,22 @@ const isCurrent = (href: string) =>
     .header-actions { gap: .35rem; }
     .header-language-switcher :global(.language-switcher) { gap: .3rem; font-size: .8rem; }
   }
+  .brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .header-logo {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  @media (max-width: 768px) {
+  .header-logo {
+    height: 32px;
+  }
+}
 </style>

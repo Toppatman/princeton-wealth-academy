@@ -18,19 +18,30 @@ import lighthouse from '../assets/Homepage.jpeg';
       />
 
       <div class="hero-copy">
-        <p class="hero-eyebrow">Princeton Wealth Academy</p>
         <h1 id="home-heading">
-          Financial Education for Life's Important Decisions
+          Financial Education for<br class="desktop-break" />
+          Life's Important Decisions
         </h1>
-
         <p class="hero-description">
-          Explore educational resources to better understand important
-          financial topics.
+          Gain clarity and confidence in retirement planning,
+          tax-efficient strategies, long-term caree, and building
+          a lasting financial legacy.
         </p>
 
-        <a href="/education/" class="hero-button">
+        <div class="hero-actions">
+        <a href="/education/" class="hero-button hero-button-silver">
           Explore Financial Education <span aria-hidden="true">→</span>
         </a>
+
+        <a
+          href="https://calendly.com/sharon-how-money-works-45min/45min"
+          class="hero-button"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Schedule an Introductory Conversation <span aria-hidden="true">→</span>
+        </a>
+      </div>
       </div>
     </section>
   </div>
@@ -46,6 +57,7 @@ import lighthouse from '../assets/Homepage.jpeg';
     width: 100%;
     min-height: 520px;
     padding: clamp(24px, 5vw, 80px);
+    padding-right: 21.51%;
     overflow: hidden;
     isolation: isolate;
     /* Neutral warm-white fallback instead of the original navy-blue flash. */
@@ -62,52 +74,39 @@ import lighthouse from '../assets/Homepage.jpeg';
     display: block;
     object-fit: cover;
     object-position: center;
+    filter: none;
+    opacity: 1;
   }
 
   /* Neutral contrast fade, without a navy loading-time overlay. */
   .lighthouse-hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(
-      90deg,
-      transparent 30%,
-      rgba(0, 0, 0, 0.14) 60%,
-      rgba(0, 0, 0, 0.52) 100%
-    );
-    pointer-events: none;
+    display: none;
   }
 
   .hero-copy {
-    width: min(100%, 530px);
+    width: min(100%, 700px);
     color: #fff;
-  }
-
-  .hero-eyebrow {
-    margin: 0 0 16px;
-    color: #ffe0a2;
-    text-transform: uppercase;
-    font-size: 0.85rem;
-    letter-spacing: 0.08em;
-    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+    text-align: center;
   }
 
   .hero-copy h1 {
     margin: 0 0 20px;
     font-family: Georgia, serif;
-    font-size: clamp(2.2rem, 4.1vw, 3.7rem);
+    font-size: clamp(2.2rem, 3.2vw, 3.2rem);
     line-height: 1.12;
     color: #fff;
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
   }
 
   .hero-description {
-    max-width: 450px;
-    margin: 0 0 28px;
-    font-size: clamp(1rem, 1.35vw, 1.1rem);
-    line-height: 1.7;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+    max-width: 650px;
+    margin: 0 auto 28px;
+    color: #ffe0a2;
+    font-size: clamp(1.1rem, 1.5vw, 1.25rem);
+    font-weight: 600;
+    line-height: 1.6;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    text-wrap: balance;
   }
 
   .hero-button {
@@ -123,6 +122,15 @@ import lighthouse from '../assets/Homepage.jpeg';
 
   .hero-button:hover {
     background: #e4bc70;
+  }
+
+  .hero-button-silver {
+    background: #d4d8de;
+    color: #0b2d5b;
+  }
+
+  .hero-button-silver:hover {
+    background: #e8ebef;
   }
 
   .hero-button:focus-visible {
@@ -141,17 +149,12 @@ import lighthouse from '../assets/Homepage.jpeg';
       object-position: 28% center;
     }
 
-    .lighthouse-hero::before {
-      background: linear-gradient(
-        to bottom,
-        transparent 14%,
-        rgba(0, 0, 0, 0.08) 32%,
-        rgba(0, 0, 0, 0.8) 100%
-      );
-    }
-
     .hero-copy h1 {
       font-size: clamp(2rem, 9vw, 2.8rem);
+    }
+
+    .desktop-break {
+      display: none;
     }
   }
 
@@ -162,5 +165,18 @@ import lighthouse from '../assets/Homepage.jpeg';
     width: 100%;
     min-width: 0;
     min-height: 0;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .hero-actions .hero-button {
+    width: min(100%, 380px);
+    box-sizing: border-box;
+    text-align: center;
   }
 </style>
