@@ -1,12 +1,12 @@
 ---
+import { getVisibleArticles } from '../lib/content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
 
 interface Props { lang: 'en' | 'zh'; }
 const { lang } = Astro.props;
 const zh = lang === 'zh';
 const prefix = zh ? '/zh' : '';
-const articles = (await getCollection('insights'))
+const articles = (await getVisibleArticles())
   .filter((article) => zh ? article.id.startsWith('zh/') : !article.id.startsWith('zh/'))
   .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
 const formatDate = (date: Date) => new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-US', {

@@ -1,6 +1,6 @@
 # Phase 8 — Structured data sign-off
 
-The project uses JSON-LD with schema.org. Organization and Person/ProfilePage describe the approved website identity and founder. Article and Event are generated from their content collections. The existing demonstration articles and sample workshops intentionally remain noindex and have no emitted structured data; do not publish fictional event details to satisfy a search test.
+The project uses JSON-LD with schema.org. Organization and Person/ProfilePage describe the approved website identity and founder. Article and Event are generated from their content collections. The existing demonstration articles and sample workshops were noindex in Phase 8; in Phase 9 they are excluded from production builds entirely; do not publish fictional event details to satisfy a search test.
 
 ## Automated validation
 
@@ -10,7 +10,7 @@ npm run build
 python3 scripts/audit-structured-data.py
 ```
 
-The SEO workflow audits the regular production build. It also runs a separate test build with six ephemeral fixtures to verify both article languages, physical and online event markup, and suppression of incomplete Event markup. The fixtures are created only in the audit job, removed in a `finally` block, and built to a temporary output directory, not `dist/`. They must never be committed/published. The audit is a project-specific JSON-LD regression check, not Google's official Rich Results Test.
+The SEO workflow audits the regular production build. It also runs a separate test build with ephemeral fixtures to verify both article languages, physical and online event markup, and suppression of incomplete Event markup. Phase 9 adds approval, internal-link, sitemap, and translation regression checks. The fixtures are created only in the audit job, removed in a `finally` block, and built to a temporary output directory, not `dist/`. They must never be committed/published. The audit is a project-specific JSON-LD regression check, not Google's official Rich Results Test.
 
 ## Official manual validation (after approved merge)
 

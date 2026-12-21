@@ -33,7 +33,7 @@ const isCurrent = (href: string) =>
 
 <header class="site-header">
   <div class="brand">
-    <a href="/" class="brand">
+    <a href={isChinese ? "/zh/" : "/"} class="brand">
       <Image
         src={logo}
         alt="Princeton Wealth Academy"

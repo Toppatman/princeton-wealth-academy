@@ -1,4 +1,5 @@
 ---
+import CategoryArticles from '../../../components/CategoryArticles.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { educationCategoriesZh } from '../../../i18n/educationCategoriesZh';
 
@@ -27,10 +28,7 @@ const { categoryData } = Astro.props as { categoryData: ChineseEducationCategory
       <p class="eyebrow">教育主题</p>
       <h1>{categoryData.title}</h1>
       <p class="category-page__intro">{categoryData.description}</p>
-      <div class="category-page__note">
-        <h2>教育资源</h2>
-        <p>有关此主题的更多资源将在后续阶段添加。</p>
-      </div>
+      <CategoryArticles slug={categoryData.slug} lang="zh" />
     </div>
   </section>
 </BaseLayout>
