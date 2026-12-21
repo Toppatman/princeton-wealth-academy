@@ -31,6 +31,11 @@ const isCurrent = (href: string) =>
       <Image
         src={logo}
         alt="Princeton Wealth Academy"
+        width={120}
+        widths={[120, 240, 360]}
+        sizes="(max-width: 768px) 100px, 120px"
+        format="webp"
+        quality={90}
         class="header-logo"
         loading="eager"
       />
@@ -98,19 +103,42 @@ const isCurrent = (href: string) =>
   const menuButton = document.querySelector<HTMLButtonElement>('#menu-button');
   const closeButton = document.querySelector<HTMLButtonElement>('#close-button');
 
+  function closeMenu() {
+    if (!menu?.open || menu.classList.contains('is-closing')) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      menu.close();
+      return;
+    }
+
+    menu.classList.add('is-closing');
+
+    setTimeout(() => {
+      menu.close();
+    }, 280);
+  }
+
   menuButton?.addEventListener('click', () => {
     menu?.showModal();
     menuButton.setAttribute('aria-expanded', 'true');
     document.body.classList.add('mobile-nav-open');
   });
 
-  closeButton?.addEventListener('click', () => menu?.close());
+  closeButton?.addEventListener('click', closeMenu);
+
+  menu?.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeMenu();
+  });
+
   menu?.addEventListener('close', () => {
+    menu.classList.remove('is-closing');
     menuButton?.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('mobile-nav-open');
   });
+
   menu?.addEventListener('click', (event) => {
-    if (event.target === menu) menu.close();
+    if (event.target === menu) closeMenu();
   });
 </script>
 
@@ -149,15 +177,58 @@ const isCurrent = (href: string) =>
   }
 
   .header-logo {
-    height: 40px;
-    width: auto;
-    object-fit: contain;
-    display: block;
-  }
+  width: 120px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
 
-  @media (max-width: 768px) {
+@media (max-width: 768px) {
   .header-logo {
-    height: 32px;
+    width: 100px;
+  }
+}
+
+.mobile-drawer[open] {
+  animation: slide-in 280ms ease-out both;
+}
+
+.mobile-drawer.is-closing {
+  animation: slide-out 280ms ease-in both;
+}
+
+.mobile-drawer[open]::backdrop {
+  animation: backdrop-in 280ms ease-out both;
+}
+
+.mobile-drawer.is-closing::backdrop {
+  animation: backdrop-out 280ms ease-in both;
+}
+
+@keyframes slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slide-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes backdrop-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-drawer,
+  .mobile-drawer::backdrop {
+    animation: none !important;
   }
 }
 </style>
