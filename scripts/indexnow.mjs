@@ -1,3 +1,5 @@
+import { fetchWithRetry } from "./indexnow-retry.mjs";
+
 const SITE_URL = "https://princetonwealthacademy.com";
 const HOST = new URL(SITE_URL).hostname;
 const KEY = "92cc2c61f9484f0a89d4c40e8b9c69e1";
@@ -38,7 +40,7 @@ async function main() {
   }
 
   // Verify that the key is accessible on the live website.
-  const verification = await fetch(KEY_LOCATION);
+  const verification = await fetchWithRetry(KEY_LOCATION);
 
   if (
     !verification.ok ||
@@ -49,7 +51,7 @@ async function main() {
 
   // IndexNow supports up to 10,000 URLs per request.
   for (let i = 0; i < urls.length; i += 10000) {
-    const response = await fetch(API_URL, {
+    const response = await fetchWithRetry(API_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json; charset=utf-8"

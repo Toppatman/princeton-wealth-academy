@@ -4,6 +4,7 @@ from collections import defaultdict
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
+from urllib.robotparser import RobotFileParser
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -132,6 +133,15 @@ index = DIST / 'sitemap-index.xml'
 robots = DIST / 'robots.txt'
 if not robots.is_file():
     issue('/robots.txt', 'Missing generated robots.txt')
+else:
+    policy = RobotFileParser()
+    policy.parse(robots.read_text(encoding='utf-8').splitlines())
+    if ORIGIN + '/sitemap-index.xml' not in (policy.site_maps() or []):
+        issue('/robots.txt', 'Missing canonical sitemap index directive')
+    for bot in ('Googlebot', 'bingbot', 'OAI-SearchBot'):
+        for route, page in pages.items():
+            if not page.noindex and not policy.can_fetch(bot, ORIGIN + route):
+                issue(route, f'robots.txt blocks {bot}')
 if not index.is_file():
     issue('/sitemap-index.xml', 'Missing generated sitemap index')
 else:
@@ -165,3 +175,4 @@ for route, message in sorted(issues):
 print(f'{len(issues)} issue(s) found.')
 print('Static checks only: review heading semantics, mobile layout, external links and Lighthouse in a browser.')
 sys.exit(1 if issues else 0)
+

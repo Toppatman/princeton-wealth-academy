@@ -20,6 +20,7 @@ jobs:
 
     outputs:
       urls: ${{ steps.changes.outputs.urls }}
+      indexnow_detection: ${{ steps.changes.outcome }}
 
     steps:
       - name: Checkout repository
@@ -54,9 +55,17 @@ jobs:
     permissions:
       contents: read
 
-    if: ${{ needs.build.outputs.urls != '' && needs.build.outputs.urls != '[]' }}
+    # Check the raw step outcome: continue-on-error keeps deployment available.
+    # A true comparison failure must not silently skip all IndexNow submissions.
+    if: ${{ needs.build.outputs.indexnow_detection != 'success' || needs.build.outputs.urls != '[]' }}
 
     steps:
+      - name: Check change detection result
+        if: ${{ needs.build.outputs.indexnow_detection != 'success' || needs.build.outputs.urls == '' }}
+        run: |
+          echo "::error::IndexNow change detection failed. The site was deployed, but changed URLs were not submitted. Review the build logs and submit the affected URLs after the service recovers."
+          exit 1
+
       - name: Checkout repository
         uses: actions/checkout@v7
 
