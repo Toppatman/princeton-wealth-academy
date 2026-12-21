@@ -1,4 +1,5 @@
 ---
+draft: true
 lang: zh
 title: "退休规划基础（示例活动）"
 description: "用于测试普林斯顿财富学院活动系统的示例页面。这不是真实安排的活动。"

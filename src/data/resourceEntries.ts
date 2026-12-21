@@ -2,9 +2,11 @@ import type { ResourceCategorySlug, ResourceLocale } from './resources';
 
 /**
  * Add real resources here AFTER their titles, descriptions, URLs, and
- * translations have been approved. Keep the array empty for Phase 6.
+ * translations have been approved. Keep unapproved entries as drafts.
  */
 export interface ResourceEntry {
+  // Set false only after approval. An omitted flag is also unpublished.
+  draft?: boolean;
   id: string;
   category: ResourceCategorySlug;
   locale: ResourceLocale;
@@ -22,6 +24,7 @@ Example for the later content-upload phase (do not activate until the file exist
 
 export const resourceEntries: ResourceEntry[] = [
   {
+    draft: false, // Only after approval and the file exists.
     id: 'sample-guide-en',
     category: 'guides',
     locale: 'en',
@@ -31,6 +34,7 @@ export const resourceEntries: ResourceEntry[] = [
     format: 'PDF',
   },
   {
+    draft: false, // Only after approval and the file exists.
     id: 'sample-guide-zh',
     category: 'guides',
     locale: 'zh',

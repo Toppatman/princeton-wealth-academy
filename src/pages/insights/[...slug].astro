@@ -1,9 +1,10 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { getVisibleArticles } from '../../lib/content';
+import { render, type CollectionEntry } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 
 export async function getStaticPaths() {
-  const articles = await getCollection('insights');
+  const articles = await getVisibleArticles();
   return articles
     .filter((article) => !article.id.startsWith('zh/'))
     .map((article) => ({
@@ -35,6 +36,7 @@ const { Content } = await render(article);
   title={article.data.title}
   description={article.data.description}
   category={article.data.category}
+  categorySlug={article.id.split('/')[0]}
   author={article.data.author}
   published={article.data.published}
   updated={article.data.updated}

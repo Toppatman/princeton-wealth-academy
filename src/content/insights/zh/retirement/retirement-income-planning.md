@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "退休收入规划（测试文章）"
 description: "用于测试普林斯顿财富学院中文文章发布系统的演示内容。"
 category: "退休规划"

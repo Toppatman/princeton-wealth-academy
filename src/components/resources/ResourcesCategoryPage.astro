@@ -17,7 +17,8 @@ interface Props {
 const { locale, category } = Astro.props;
 const copy = resourceCopy[locale];
 const entries = resourceEntries.filter(
-  (entry) => entry.category === category.slug && entry.locale === locale,
+  (entry) => entry.category === category.slug && entry.locale === locale
+    && (import.meta.env.DEV || entry.draft === false),
 );
 ---
 

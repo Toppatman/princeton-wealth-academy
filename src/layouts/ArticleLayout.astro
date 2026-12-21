@@ -1,5 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import { educationCategories } from '../data/educationCategories';
+import { getEducationCategoryZh } from '../i18n/educationCategoriesZh';
 import {
   siteUrl,
   organizationId,
@@ -20,6 +22,7 @@ interface Props {
   title: string;
   description: string;
   category: string;
+  categorySlug: string;
   author: 'Sharon R. Deng, MBA';
   published: Date;
   updated: Date;
@@ -28,11 +31,12 @@ interface Props {
 }
 
 const {
-  lang = 'en', title, description, category, author,
+  lang = 'en', title, description, category, categorySlug, author,
   published, updated, references, relatedArticles,
 } = Astro.props;
 const zh = lang === 'zh';
 const prefix = zh ? '/zh' : '';
+const knownCategory = zh ? getEducationCategoryZh(categorySlug) : educationCategories.find((item) => item.slug === categorySlug);
 const formatDate = (date: Date) => new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-US', {
   year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
 }).format(date);
@@ -84,7 +88,7 @@ const articleSchema = {
     <nav class="breadcrumbs" aria-label={zh ? '面包屑导航' : 'Breadcrumb'}>
       <a href={`${prefix}/insights/`}>{zh ? '金融洞察' : 'Insights'}</a>
       <span aria-hidden="true">/</span>
-      <span>{category}</span>
+      {knownCategory ? <a href={`${prefix}/education/${categorySlug}/`}>{category}</a> : <span>{category}</span>}
     </nav>
 
     <header class="article-header">

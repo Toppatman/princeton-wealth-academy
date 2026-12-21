@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getVisibleEvents } from '../lib/content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 interface Props {
@@ -9,7 +9,7 @@ interface Props {
 const { lang } = Astro.props;
 const zh = lang === 'zh';
 const prefix = zh ? '/zh' : '';
-const events = (await getCollection('events'))
+const events = (await getVisibleEvents())
   .filter((entry) => entry.data.lang === lang && entry.id.startsWith(`${lang}/`))
   .sort((a, b) =>
     (a.data.date?.getTime() ?? Number.POSITIVE_INFINITY)
