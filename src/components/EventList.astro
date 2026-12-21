@@ -19,7 +19,7 @@ const events = (await getCollection('events'))
 const formatDate = (date?: Date) =>
   date
     ? new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-US', {
-        year: 'numeric', month: 'long', day: 'numeric'
+        year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC'
       }).format(date)
     : (zh ? '日期待定' : 'Date to be announced');
 ---
@@ -80,3 +80,4 @@ const formatDate = (date?: Date) =>
   .event-location { color: #52606c; font-size: .9rem; }
   .event-link { display: inline-block; margin-top: .5rem; color: #173958; font-weight: 700; }
 </style>
+
