@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { aboutContent, founderContent, type AboutLanguage } from '../data/aboutContent';
+import '../styles/about.css';
+
+interface Props { lang: AboutLanguage; }
+const { lang } = Astro.props;
+const copy = aboutContent[lang];
+const founder = founderContent[lang];
+const zh = lang === 'zh';
+const founderPath = zh ? '/zh/about/sharon-deng/' : '/about/sharon-deng/';
+---
+<BaseLayout title={zh ? '关于我们' : 'About Us'} description={copy.intro[0]}>
+  <article class="academy-about">
+    <header class="about-hero">
+      <h1>{copy.heading}</h1>
+      <p class="about-hero-subtitle">{copy.tagline}</p>
+    </header>
+
+    <div class="about-reading">
+      {copy.intro.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+
+    <div class="about-principles">
+      <section class="about-principle" aria-labelledby="mission-heading">
+        <h2 id="mission-heading">{copy.mission.title}</h2>
+        <p>{copy.mission.text}</p>
+      </section>
+      <section class="about-principle" aria-labelledby="vision-heading">
+        <h2 id="vision-heading">{copy.vision.title}</h2>
+        <p>{copy.vision.text}</p>
+      </section>
+    </div>
+
+    <section class="about-values" aria-labelledby="values-heading">
+      <h2 id="values-heading">{copy.valuesHeading}</h2>
+      <ul>
+        {copy.values.map((value) => <li>{value}</li>)}
+      </ul>
+    </section>
+
+    <section class="about-reading about-commitment" aria-labelledby="commitment-heading">
+      <h2 id="commitment-heading">{copy.commitment.title}</h2>
+      <p>{copy.commitment.text}</p>
+      <p class="about-motto">{copy.motto}</p>
+    </section>
+
+    <section class="about-founder-link" aria-labelledby="founder-heading">
+      <div>
+        <h2 id="founder-heading">{founder.heading}</h2>
+        <p>{founder.name}</p>
+        <p class="about-founder-role">{founder.role}</p>
+      </div>
+      <a class="about-link-button" href={founderPath}>{zh ? '阅读创始人简介' : 'Read founder biography'} <span aria-hidden="true">→</span></a>
+    </section>
+  </article>
+</BaseLayout>

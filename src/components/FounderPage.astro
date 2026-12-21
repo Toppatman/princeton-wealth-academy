@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { founderContent, type AboutLanguage } from '../data/aboutContent';
+import '../styles/about.css';
+
+interface Props { lang: AboutLanguage; }
+const { lang } = Astro.props;
+const copy = founderContent[lang];
+const zh = lang === 'zh';
+---
+<BaseLayout title={copy.name} description={copy.biography[0]}>
+  <article class="academy-about academy-founder">
+    <nav class="about-breadcrumb" aria-label={zh ? '面包屑导航' : 'Breadcrumb'}>
+      <a href={zh ? '/zh/about/' : '/about/'}>{zh ? '关于我们' : 'About Us'}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{copy.name}</span>
+    </nav>
+
+    <header class="about-hero">
+      <p class="about-eyebrow">{copy.heading}</p>
+      <h1>{copy.name}</h1>
+      <p class="about-hero-subtitle">{copy.role}</p>
+      <p class="about-credentials">{copy.credentials}</p>
+    </header>
+
+    <div class="about-reading">
+      {copy.biography.map((paragraph) => <p>{paragraph}</p>)}
+      <p class="about-motto">{copy.motto}</p>
+    </div>
+  </article>
+</BaseLayout>
