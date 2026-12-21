@@ -1,18 +1,20 @@
 # Phase 9 — Content upload and approval workflow
 
-Source of scope: `instructions2.txt`. Phase 9 is not complete until Mom has supplied and approved real content and reviewed its presentation. This branch prepares the publishing mechanism; it does not add financial advice, credentials, biographies, event details or other substantive content.
+Source of scope: `instructions2.txt`. Phase 9 is not complete until Mom has supplied and approved real content and reviewed its presentation. The publishing mechanism is ready. The initial About and Founder copy has been received in both languages and is staged for owner review; other substantive content is still pending.
 
 ## Intake and review
 
 | Material | English | Chinese | Where it goes |
 | --- | --- | --- | --- |
-| Academy description, mission and team | Await owner | Await owner | `src/pages/about/index.astro` and `src/pages/zh/about/index.astro` |
-| Sharon's approved biography, credentials and photos | Await owner | Await owner | `src/pages/about/sharon-deng.astro` and `src/pages/zh/about/sharon-deng.astro` |
+| Academy description and mission (team details not supplied) | Received; review pending | Received; review pending | `src/pages/about/index.astro` and `src/pages/zh/about/index.astro` |
+| Sharon's biography and credentials (photo not supplied) | Received; review pending | Received; review pending | `src/pages/about/sharon-deng.astro` and `src/pages/zh/about/sharon-deng.astro` |
 | Educational articles with author, dates and sources | Await owner | Await owner | `src/content/insights/` |
 | Workshop descriptions and confirmed scheduling details | Await owner | Await owner | `src/content/events/` |
 | FAQs, guides, checklists, videos and workshop materials | Await owner | Await owner | `src/data/resourceEntries.ts` and approved linked pages/files |
 
 For each item, record the owner approval, final wording, language, intended URL, publication date if relevant, verified sources, and permission to publish any third-party assets. Do not invent a translation, credential, event time or source. Request approval for each language separately. Do not infer pending information.
+
+The About and Founder page copy lives in `src/data/aboutContent.ts`, with shared bilingual components and styles. Its prose comes from the provided website-copy emails, excluding the email signatures. Review both page versions before merge, including the founder's current registration titles and any required disclosures. The supplied Chinese brand name is 普林财富; the existing site's other labels still use 普林斯顿财富学院 pending owner confirmation. Do not invent team information or a photo.
 
 ## Publishing gate
 
