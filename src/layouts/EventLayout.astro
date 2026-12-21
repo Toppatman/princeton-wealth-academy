@@ -35,7 +35,7 @@ const words = zh
 
 const formattedDate = d.date
   ? new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-US', {
-      year: 'numeric', month: 'long', day: 'numeric'
+      year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC'
     }).format(d.date)
   : words.noDate;
 
@@ -53,7 +53,10 @@ const eventLocation = d.onlineEventUrl
     ? {
         "@type": "Place",
         name: d.location,
-        address: d.venueAddress
+        address: {
+          "@type": "PostalAddress",
+          name: d.venueAddress
+        }
       }
     : undefined;
 
@@ -207,3 +210,4 @@ const eventSchema = d.date && eventLocation
   .photos img { display: block; width: 100%; height: auto; border-radius: .5rem; }
   :global(.event-content p) { margin: .8rem 0; }
 </style>
+

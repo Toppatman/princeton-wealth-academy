@@ -26,7 +26,12 @@ jobs:
         run: python3 scripts/audit-seo.py
       - name: Audit complete static site
         run: python3 scripts/audit-site.py
+      - name: Audit rendered structured data
+        run: python3 scripts/audit-structured-data.py
       - name: Test IndexNow tools
         run: |
           python3 -m unittest discover -s tests -p 'test_*.py'
           node --test tests/indexnow.test.mjs
+
+      - name: Test Article and Event structured data in isolated build
+        run: python3 scripts/test-structured-data-fixtures.py
