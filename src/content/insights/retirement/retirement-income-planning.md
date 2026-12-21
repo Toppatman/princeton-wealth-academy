@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Retirement Income Planning (Test Article)"
 description: "Demonstration content used to test the Princeton Wealth Academy article system."
 category: "Retirement"

@@ -1,4 +1,4 @@
-import { getCollection } from 'astro:content';
+import { getVisibleArticles, getVisibleEvents } from './content';
 import { educationCategories } from '../data/educationCategories';
 import { resourceCategories } from '../data/resources';
 import { educationCategoriesZh } from '../i18n/educationCategoriesZh';
@@ -43,13 +43,8 @@ const descriptions: Record<string, { en: string; zh: string }> = {
   },
 };
 
-const draftRoutes = new Set([
-  '/zh/insights/language-test/',
-  '/insights/retirement/retirement-income-planning/',
-  '/zh/insights/retirement/retirement-income-planning/',
-  '/events/retirement-basics/',
-  '/zh/events/retirement-basics/',
-]);
+// Legacy test route is not a content collection entry.
+const draftRoutes = new Set(['/zh/insights/language-test/']);
 
 function cleanRoute(pathname: string): string {
   const path = pathname.replace(/\/+$/, '') || '/';
@@ -69,19 +64,22 @@ export async function getSeoMetadata(pathname: string, title: string, descriptio
   const zhPath = enPath === '/' ? '/zh/' : '/zh' + enPath;
 
   let hasTranslation = pairedStaticRoutes.has(basePath);
+  let noindex = draftRoutes.has(path);
 
   if (!hasTranslation && basePath.startsWith('/insights/')) {
     const slug = basePath.slice('/insights/'.length).replace(/\/$/, '');
-    const articles = await getCollection('insights');
+    const articles = await getVisibleArticles();
+    noindex ||= articles.some((entry) => entry.id === (isChinese ? 'zh/' + slug : slug) && entry.data.draft);
     hasTranslation =
-      articles.some((entry) => entry.id === slug) &&
-      articles.some((entry) => entry.id === 'zh/' + slug);
+      articles.some((entry) => entry.id === slug && !entry.data.draft) &&
+      articles.some((entry) => entry.id === 'zh/' + slug && !entry.data.draft);
   } else if (!hasTranslation && basePath.startsWith('/events/')) {
     const slug = basePath.slice('/events/'.length).replace(/\/$/, '');
-    const events = await getCollection('events');
+    const events = await getVisibleEvents();
+    noindex ||= events.some((entry) => entry.id === (isChinese ? 'zh/' : 'en/') + slug && entry.data.draft);
     hasTranslation =
-      events.some((entry) => entry.id === 'en/' + slug) &&
-      events.some((entry) => entry.id === 'zh/' + slug);
+      events.some((entry) => entry.id === 'en/' + slug && !entry.data.draft) &&
+      events.some((entry) => entry.id === 'zh/' + slug && !entry.data.draft);
   }
 
   const suffix = ' | Princeton Wealth Academy';
@@ -103,7 +101,7 @@ export async function getSeoMetadata(pathname: string, title: string, descriptio
     canonical: new URL(path, origin).href,
     alternateEnglish: hasTranslation ? new URL(enPath, origin).href : undefined,
     alternateChinese: hasTranslation ? new URL(zhPath, origin).href : undefined,
-    noindex: draftRoutes.has(path),
+    noindex,
     isHome: path === '/' || path === '/zh/',
   };
 }

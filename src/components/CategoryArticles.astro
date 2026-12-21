@@ -1,0 +1,37 @@
+---
+import { getVisibleArticles } from '../lib/content';
+
+interface Props {
+  slug: string;
+  lang: 'en' | 'zh';
+}
+const { slug, lang } = Astro.props;
+const zh = lang === 'zh';
+const prefix = zh ? '/zh' : '';
+const categoryPrefix = `${zh ? 'zh/' : ''}${slug}/`;
+const articles = (await getVisibleArticles())
+  .filter((entry) => entry.id.startsWith(categoryPrefix))
+  .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
+---
+<div class="category-page__note">
+  <h2>{zh ? '相关文章' : 'Related articles'}</h2>
+  {articles.length ? (
+    <ul class="category-article-list">
+      {articles.map((article) => (
+        <li>
+          <h3><a href={`${prefix}/insights/${zh ? article.id.slice(3) : article.id}/`}>{article.data.title}</a></h3>
+          <p>{article.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p>{zh ? '相关文章将在审核后陆续发布。' : 'Articles on this topic will be added after review.'}</p>
+  )}
+</div>
+<style>
+  .category-article-list { padding: 0; list-style: none; }
+  .category-article-list li + li { margin-top: 1.3rem; }
+  .category-article-list h3 { margin: 0 0 .4rem; font-size: 1.2rem; }
+  .category-article-list a { color: var(--navy, #0b2d5b); text-underline-offset: .2em; overflow-wrap: anywhere; }
+  .category-article-list p { margin: 0; line-height: 1.65; overflow-wrap: anywhere; }
+</style>

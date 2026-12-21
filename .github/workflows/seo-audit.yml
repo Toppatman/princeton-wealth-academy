@@ -33,5 +33,5 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_*.py'
           node --test tests/indexnow.test.mjs
 
-      - name: Test Article and Event structured data in isolated build
+      - name: Test structured data and publication safety in isolated build
         run: python3 scripts/test-structured-data-fixtures.py

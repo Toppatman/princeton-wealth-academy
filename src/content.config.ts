@@ -10,6 +10,8 @@ const insights = defineCollection({
     base: './src/content/insights',
   }),
   schema: z.object({
+    // Only reviewed content can opt into a production build.
+    draft: z.boolean().default(true),
     title: z.string(),
     description: z.string(),
     category: z.string(),
@@ -31,6 +33,8 @@ const events = defineCollection({
     base: './src/content/events',
   }),
   schema: z.object({
+    // Only reviewed content can opt into a production build.
+    draft: z.boolean().default(true),
     lang: z.enum(['en', 'zh']),
     title: z.string(),
     description: z.string(),

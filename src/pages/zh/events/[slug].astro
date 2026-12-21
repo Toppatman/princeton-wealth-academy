@@ -1,9 +1,10 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { getVisibleEvents } from '../../../lib/content';
+import { render, type CollectionEntry } from 'astro:content';
 import EventLayout from '../../../layouts/EventLayout.astro';
 
 export async function getStaticPaths() {
-  const events = await getCollection('events');
+  const events = await getVisibleEvents();
   return events
     .filter((event) => event.data.lang === 'zh' && event.id.startsWith('zh/'))
     .map((event) => ({

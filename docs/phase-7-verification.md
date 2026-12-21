@@ -24,7 +24,7 @@ The GitHub Actions SEO workflow performs the two static audits and the retry/cha
 
 - [ ] [HTTPS homepage](https://princetonwealthacademy.com/) opens without a certificate error; HTTP and www redirect to the preferred HTTPS hostname.
 - [ ] [robots.txt](https://princetonwealthacademy.com/robots.txt) allows Googlebot, bingbot and OAI-SearchBot for intended public pages and references the sitemap index.
-- [ ] [Sitemap index](https://princetonwealthacademy.com/sitemap-index.xml) opens and each linked child sitemap loads. The four sample article/event pages must be excluded and have `noindex, follow` in page metadata.
+- [ ] [Sitemap index](https://princetonwealthacademy.com/sitemap-index.xml) opens and each linked child sitemap loads. The four sample article/event URLs must be absent from the sitemap. Phase 9 excludes their pages from production entirely (rather than generating noindex pages).
 - [ ] Confirm mobile and desktop navigation work, including the English/Chinese switcher; confirm live Lighthouse reports after any changes.
 - [ ] Confirm the deployment workflow is green. The IndexNow job should either report HTTP 200/202 on affected URLs or be skipped because the detector logged **Total changed URLs: 0**.
 
@@ -42,7 +42,7 @@ A 202 response indicates receipt pending key validation, not guaranteed indexing
 1. Sign in at https://search.google.com/search-console/ and select the verified `princetonwealthacademy.com` property. Do not recreate it if it exists. If property ownership is not verified, follow the DNS TXT verification instructions using Cloudflare; do not delete unrelated DNS records.
 2. Open Sitemaps and submit `https://princetonwealthacademy.com/sitemap-index.xml` only if it is not already submitted. Confirm successful processing.
 3. In URL Inspection, inspect the homepage, `/zh/`, `/about/sharon-deng/`, and `/education/`. Test Live URL if needed. Record the current indexing status; request indexing for approved pages only if appropriate.
-4. In Pages, investigate unexpected exclusions, redirects, blocked pages and crawl failures. Noindex sample content is intentional.
+4. In Pages, investigate unexpected exclusions, redirects, blocked pages and crawl failures. Exclusion of sample content is intentional.
 
 ## Bing Webmaster Tools (owner must verify)
 

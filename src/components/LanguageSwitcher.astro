@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getVisibleArticles, getVisibleEvents } from '../lib/content';
 
 interface Props {
   englishUrl?: string;
@@ -38,14 +38,14 @@ let zhHref = translatedPage === '/' ? '/zh/' : `/zh${translatedPage}`;
 // Match deep links only if both corresponding content entries exist.
 if (normalized.startsWith('/insights/')) {
   const slug = normalized.slice('/insights/'.length);
-  const entries = await getCollection('insights');
+  const entries = await getVisibleArticles();
   const englishExists = entries.some((entry) => entry.id === slug);
   const chineseExists = entries.some((entry) => entry.id === `zh/${slug}`);
   enHref = englishExists ? `/insights/${slug}/` : '/insights/';
   zhHref = chineseExists ? `/zh/insights/${slug}/` : '/zh/insights/';
 } else if (normalized.startsWith('/events/')) {
   const slug = normalized.slice('/events/'.length);
-  const entries = await getCollection('events');
+  const entries = await getVisibleEvents();
   const englishExists = entries.some((entry) => entry.id === `en/${slug}`);
   const chineseExists = entries.some((entry) => entry.id === `zh/${slug}`);
   enHref = englishExists ? `/events/${slug}/` : '/events/';
