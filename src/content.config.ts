@@ -20,7 +20,7 @@ const insights = defineCollection({
     updated: z.coerce.date(),
     references: z.array(z.object({
       title: z.string(),
-      url: z.string().url().optional(),
+      url: z.preprocess((value) => value === '' || value === null ? undefined : value, z.string().url().optional()),
     })).default([]),
     relatedArticles: z.array(z.string()).default([]),
   }),

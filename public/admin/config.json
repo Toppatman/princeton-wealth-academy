@@ -1,0 +1,724 @@
+{
+  "backend": {
+    "name": "github",
+    "repo": "Toppatman/princeton-wealth-academy",
+    "branch": "main"
+  },
+  "site_url": "https://princetonwealthacademy.com",
+  "publish_mode": {
+    "type": "editorial_workflow",
+    "direct_publish": false,
+    "direct_asset_changes": false,
+    "allow_incomplete_drafts": false
+  },
+  "media_folder": "public/images/articles",
+  "public_folder": "/images/articles",
+  "i18n": {
+    "structure": "multiple_folders",
+    "locales": [
+      "en",
+      "zh"
+    ],
+    "default_locale": "en",
+    "initial_locales": [
+      "en"
+    ],
+    "omit_default_locale_from_file_path": true,
+    "omit_default_locale_from_preview_path": true
+  },
+  "collections": [
+    {
+      "name": "retirement",
+      "label": "Retirement",
+      "folder": "src/content/insights/{{locale}}/retirement",
+      "create": true,
+      "extension": "md",
+      "format": "yaml-frontmatter",
+      "slug": "{{title}}",
+      "preview_path": "{{locale}}/insights/retirement/{{slug}}/",
+      "i18n": true,
+      "fields": [
+        {
+          "name": "title",
+          "label": "Article title",
+          "widget": "string",
+          "i18n": true
+        },
+        {
+          "name": "description",
+          "label": "Short summary",
+          "widget": "text",
+          "i18n": true,
+          "hint": "Describe the article in one or two sentences."
+        },
+        {
+          "name": "draft",
+          "label": "Keep unpublished",
+          "widget": "boolean",
+          "default": true,
+          "i18n": true,
+          "hint": "Leave ON until the website owner has approved this language version. Turning OFF only makes it eligible after changes reach main."
+        },
+        {
+          "name": "category",
+          "widget": "hidden",
+          "default": "Retirement",
+          "i18n": "duplicate"
+        },
+        {
+          "name": "author",
+          "widget": "hidden",
+          "default": "Sharon R. Deng, MBA",
+          "i18n": "duplicate"
+        },
+        {
+          "name": "published",
+          "label": "Publication date",
+          "widget": "datetime",
+          "type": "date",
+          "default": "{{now}}",
+          "i18n": true
+        },
+        {
+          "name": "updated",
+          "label": "Last reviewed date",
+          "widget": "datetime",
+          "type": "date",
+          "default": "{{now}}",
+          "i18n": true
+        },
+        {
+          "name": "body",
+          "label": "Article",
+          "widget": "markdown",
+          "i18n": true,
+          "hint": "Use Heading 2 and Heading 3 within articles; the page already has a main heading. Include accurate sources and image alternative text."
+        },
+        {
+          "name": "references",
+          "label": "Sources",
+          "widget": "list",
+          "required": false,
+          "i18n": true,
+          "fields": [
+            {
+              "name": "title",
+              "label": "Source title",
+              "widget": "string",
+              "i18n": true
+            },
+            {
+              "name": "url",
+              "label": "Source URL",
+              "widget": "string",
+              "required": false,
+              "i18n": true
+            }
+          ]
+        },
+        {
+          "name": "relatedArticles",
+          "label": "Related article IDs",
+          "widget": "list",
+          "required": false,
+          "i18n": true,
+          "hint": "Optional. Use category/slug for English and zh/category/slug for Chinese; leave empty if unsure."
+        }
+      ]
+    },
+    {
+      "name": "investments-asset-allocation",
+      "label": "Investments & Asset Allocation",
+      "folder": "src/content/insights/{{locale}}/investments-asset-allocation",
+      "create": true,
+      "extension": "md",
+      "format": "yaml-frontmatter",
+      "slug": "{{title}}",
+      "preview_path": "{{locale}}/insights/investments-asset-allocation/{{slug}}/",
+      "i18n": true,
+      "fields": [
+        {
+          "name": "title",
+          "label": "Article title",
+          "widget": "string",
+          "i18n": true
+        },
+        {
+          "name": "description",
+          "label": "Short summary",
+          "widget": "text",
+          "i18n": true,
+          "hint": "Describe the article in one or two sentences."
+        },
+        {
+          "name": "draft",
+          "label": "Keep unpublished",
+          "widget": "boolean",
+          "default": true,
+          "i18n": true,
+          "hint": "Leave ON until the website owner has approved this language version. Turning OFF only makes it eligible after changes reach main."
+        },
+        {
+          "name": "category",
+          "widget": "hidden",
+          "default": "Investments & Asset Allocation",
+          "i18n": "duplicate"
+        },
+        {
+          "name": "author",
+          "widget": "hidden",
+          "default": "Sharon R. Deng, MBA",
+          "i18n": "duplicate"
+        },
+        {
+          "name": "published",
+          "label": "Publication date",
+          "widget": "datetime",
+          "type": "date",
+          "default": "{{now}}",
+          "i18n": true
+        },
+        {
+          "name": "updated",
+          "label": "Last reviewed date",
+          "widget": "datetime",
+          "type": "date",
+          "default": "{{now}}",
+          "i18n": true
+        },
+        {
+          "name": "body",
+          "label": "Article",
+          "widget": "markdown",
+          "i18n": true,
+          "hint": "Use Heading 2 and Heading 3 within articles; the page already has a main heading. Include accurate sources and image alternative text."
+        },
+        {
+          "name": "references",
+          "label": "Sources",
+          "widget": "list",
+          "required": false,
+          "i18n": true,
+          "fields": [
+            {
+              "name": "title",
+              "label": "Source title",
+              "widget": "string",
+              "i18n": true
+            },
+            {
+              "name": "url",
+              "label": "Source URL",
+              "widget": "string",
+              "required": false,
+              "i18n": true
+            }
+          ]
+        },
+        {
+          "name": "relatedArticles",
+          "label": "Related article IDs",
+          "widget": "list",
+          "required": false,
+          "i18n": true,
+          "hint": "Optional. Use category/slug for English and zh/category/slug for Chinese; leave empty if unsure."
+        }
+      ]
+    },
+    {
+      "name": "tax-education",
+      "label": "Tax Education",
+      "folder": "src/content/insights/{{locale}}/tax-education",
+      "create": true,
+      "extension": "md",
+      "format": "yaml-frontmatter",
+      "slug": "{{title}}",
+      "preview_path": "{{locale}}/insights/tax-education/{{slug}}/",
+      "i18n": true,
+      "fields": [
+        {
+          "name": "title",
+          "label": "Article title",
+          "widget": "string",
+          "i18n": true
+        },
+        {
+          "name": "description",
+          "label": "Short summary",
+          "widget": "text",
+          "i18n": true,
+          "hint": "Describe the article in one or two sentences."
+        },
+        {
+          "name": "draft",
+          "label": "Keep unpublished",
+          "widget": "boolean",
+          "default": true,
+          "i18n": true,
+          "hint": "Leave ON until the website owner has approved this language version. Turning OFF only makes it eligible after changes reach main."
+        },
+        {
+          "name": "category",
+          "widget": "hidden",
+          "default": "Tax Education",
+          "i18n": "duplicate"
+        },
+        {
+          "name": "author",
+          "widget": "hidden",
+          "default": "Sharon R. Deng, MBA",
+          "i18n": "duplicate"
+        },
+        {
+          "name": "published",
+          "label": "Publication date",
+          "widget": "datetime",
+          "type": "date",
+          "default": "{{now}}",
+          "i18n": true
+        },
+        {
+          "name": "updated",
+          "label": "Last reviewed date",
+          "widget": "datetime",
+          "type": "date",
+          "default": "{{now}}",
+          "i18n": true
+        },
+        {
+          "name": "body",
+          "label": "Article",
+          "widget": "markdown",
+          "i18n": true,
+          "hint": "Use Heading 2 and Heading 3 within articles; the page already has a main heading. Include accurate sources and image alternative text."
+        },
+        {
+          "name": "references",
+          "label": "Sources",
+          "widget": "list",
+          "required": false,
+          "i18n": true,
+          "fields": [
+            {
+              "name": "title",
+              "label": "Source title",
+              "widget": "string",
+              "i18n": true
+            },
+            {
+              "name": "url",
+              "label": "Source URL",
+              "widget": "string",
+              "required": false,
+              "i18n": true
+            }
+          ]
+        },
+        {
+          "name": "relatedArticles",
+          "label": "Related article IDs",
+          "widget": "list",
+          "required": false,
+          "i18n": true,
+          "hint": "Optional. Use category/slug for English and zh/category/slug for Chinese; leave empty if unsure."
+        }
+      ]
+    },
+    {
+      "name": "insurance-risk-management",
+      "label": "Insurance & Risk Management",
+      "folder": "src/content/insights/{{locale}}/insurance-risk-management",
+      "create": true,
+      "extension": "md",
+      "format": "yaml-frontmatter",
+      "slug": "{{title}}",
+      "preview_path": "{{locale}}/insights/insurance-risk-management/{{slug}}/",
+      "i18n": true,
+      "fields": [
+        {
+          "name": "title",
+          "label": "Article title",
+          "widget": "string",
+          "i18n": true
+        },
+        {
+          "name": "description",
+          "label": "Short summary",
+          "widget": "text",
+          "i18n": true,
+          "hint": "Describe the article in one or two sentences."
+        },
+        {
+          "name": "draft",
+          "label": "Keep unpublished",
+          "widget": "boolean",
+          "default": true,
+          "i18n": true,
+          "hint": "Leave ON until the website owner has approved this language version. Turning OFF only makes it eligible after changes reach main."
+        },
+        {
+          "name": "category",
+          "widget": "hidden",
+          "default": "Insurance & Risk Management",
+          "i18n": "duplicate"
+        },
+        {
+          "name": "author",
+          "widget": "hidden",
+          "default": "Sharon R. Deng, MBA",
+          "i18n": "duplicate"
+        },
+        {
+          "name": "published",
+          "label": "Publication date",
+          "widget": "datetime",
+          "type": "date",
+          "default": "{{now}}",
+          "i18n": true
+        },
+        {
+          "name": "updated",
+          "label": "Last reviewed date",
+          "widget": "datetime",
+          "type": "date",
+          "default": "{{now}}",
+          "i18n": true
+        },
+        {
+          "name": "body",
+          "label": "Article",
+          "widget": "markdown",
+          "i18n": true,
+          "hint": "Use Heading 2 and Heading 3 within articles; the page already has a main heading. Include accurate sources and image alternative text."
+        },
+        {
+          "name": "references",
+          "label": "Sources",
+          "widget": "list",
+          "required": false,
+          "i18n": true,
+          "fields": [
+            {
+              "name": "title",
+              "label": "Source title",
+              "widget": "string",
+              "i18n": true
+            },
+            {
+              "name": "url",
+              "label": "Source URL",
+              "widget": "string",
+              "required": false,
+              "i18n": true
+            }
+          ]
+        },
+        {
+          "name": "relatedArticles",
+          "label": "Related article IDs",
+          "widget": "list",
+          "required": false,
+          "i18n": true,
+          "hint": "Optional. Use category/slug for English and zh/category/slug for Chinese; leave empty if unsure."
+        }
+      ]
+    },
+    {
+      "name": "long-term-care",
+      "label": "Long-Term Care",
+      "folder": "src/content/insights/{{locale}}/long-term-care",
+      "create": true,
+      "extension": "md",
+      "format": "yaml-frontmatter",
+      "slug": "{{title}}",
+      "preview_path": "{{locale}}/insights/long-term-care/{{slug}}/",
+      "i18n": true,
+      "fields": [
+        {
+          "name": "title",
+          "label": "Article title",
+          "widget": "string",
+          "i18n": true
+        },
+        {
+          "name": "description",
+          "label": "Short summary",
+          "widget": "text",
+          "i18n": true,
+          "hint": "Describe the article in one or two sentences."
+        },
+        {
+          "name": "draft",
+          "label": "Keep unpublished",
+          "widget": "boolean",
+          "default": true,
+          "i18n": true,
+          "hint": "Leave ON until the website owner has approved this language version. Turning OFF only makes it eligible after changes reach main."
+        },
+        {
+          "name": "category",
+          "widget": "hidden",
+          "default": "Long-Term Care",
+          "i18n": "duplicate"
+        },
+        {
+          "name": "author",
+          "widget": "hidden",
+          "default": "Sharon R. Deng, MBA",
+          "i18n": "duplicate"
+        },
+        {
+          "name": "published",
+          "label": "Publication date",
+          "widget": "datetime",
+          "type": "date",
+          "default": "{{now}}",
+          "i18n": true
+        },
+        {
+          "name": "updated",
+          "label": "Last reviewed date",
+          "widget": "datetime",
+          "type": "date",
+          "default": "{{now}}",
+          "i18n": true
+        },
+        {
+          "name": "body",
+          "label": "Article",
+          "widget": "markdown",
+          "i18n": true,
+          "hint": "Use Heading 2 and Heading 3 within articles; the page already has a main heading. Include accurate sources and image alternative text."
+        },
+        {
+          "name": "references",
+          "label": "Sources",
+          "widget": "list",
+          "required": false,
+          "i18n": true,
+          "fields": [
+            {
+              "name": "title",
+              "label": "Source title",
+              "widget": "string",
+              "i18n": true
+            },
+            {
+              "name": "url",
+              "label": "Source URL",
+              "widget": "string",
+              "required": false,
+              "i18n": true
+            }
+          ]
+        },
+        {
+          "name": "relatedArticles",
+          "label": "Related article IDs",
+          "widget": "list",
+          "required": false,
+          "i18n": true,
+          "hint": "Optional. Use category/slug for English and zh/category/slug for Chinese; leave empty if unsure."
+        }
+      ]
+    },
+    {
+      "name": "estate-legacy-planning",
+      "label": "Estate & Legacy Planning",
+      "folder": "src/content/insights/{{locale}}/estate-legacy-planning",
+      "create": true,
+      "extension": "md",
+      "format": "yaml-frontmatter",
+      "slug": "{{title}}",
+      "preview_path": "{{locale}}/insights/estate-legacy-planning/{{slug}}/",
+      "i18n": true,
+      "fields": [
+        {
+          "name": "title",
+          "label": "Article title",
+          "widget": "string",
+          "i18n": true
+        },
+        {
+          "name": "description",
+          "label": "Short summary",
+          "widget": "text",
+          "i18n": true,
+          "hint": "Describe the article in one or two sentences."
+        },
+        {
+          "name": "draft",
+          "label": "Keep unpublished",
+          "widget": "boolean",
+          "default": true,
+          "i18n": true,
+          "hint": "Leave ON until the website owner has approved this language version. Turning OFF only makes it eligible after changes reach main."
+        },
+        {
+          "name": "category",
+          "widget": "hidden",
+          "default": "Estate & Legacy Planning",
+          "i18n": "duplicate"
+        },
+        {
+          "name": "author",
+          "widget": "hidden",
+          "default": "Sharon R. Deng, MBA",
+          "i18n": "duplicate"
+        },
+        {
+          "name": "published",
+          "label": "Publication date",
+          "widget": "datetime",
+          "type": "date",
+          "default": "{{now}}",
+          "i18n": true
+        },
+        {
+          "name": "updated",
+          "label": "Last reviewed date",
+          "widget": "datetime",
+          "type": "date",
+          "default": "{{now}}",
+          "i18n": true
+        },
+        {
+          "name": "body",
+          "label": "Article",
+          "widget": "markdown",
+          "i18n": true,
+          "hint": "Use Heading 2 and Heading 3 within articles; the page already has a main heading. Include accurate sources and image alternative text."
+        },
+        {
+          "name": "references",
+          "label": "Sources",
+          "widget": "list",
+          "required": false,
+          "i18n": true,
+          "fields": [
+            {
+              "name": "title",
+              "label": "Source title",
+              "widget": "string",
+              "i18n": true
+            },
+            {
+              "name": "url",
+              "label": "Source URL",
+              "widget": "string",
+              "required": false,
+              "i18n": true
+            }
+          ]
+        },
+        {
+          "name": "relatedArticles",
+          "label": "Related article IDs",
+          "widget": "list",
+          "required": false,
+          "i18n": true,
+          "hint": "Optional. Use category/slug for English and zh/category/slug for Chinese; leave empty if unsure."
+        }
+      ]
+    },
+    {
+      "name": "college-funding",
+      "label": "College Funding",
+      "folder": "src/content/insights/{{locale}}/college-funding",
+      "create": true,
+      "extension": "md",
+      "format": "yaml-frontmatter",
+      "slug": "{{title}}",
+      "preview_path": "{{locale}}/insights/college-funding/{{slug}}/",
+      "i18n": true,
+      "fields": [
+        {
+          "name": "title",
+          "label": "Article title",
+          "widget": "string",
+          "i18n": true
+        },
+        {
+          "name": "description",
+          "label": "Short summary",
+          "widget": "text",
+          "i18n": true,
+          "hint": "Describe the article in one or two sentences."
+        },
+        {
+          "name": "draft",
+          "label": "Keep unpublished",
+          "widget": "boolean",
+          "default": true,
+          "i18n": true,
+          "hint": "Leave ON until the website owner has approved this language version. Turning OFF only makes it eligible after changes reach main."
+        },
+        {
+          "name": "category",
+          "widget": "hidden",
+          "default": "College Funding",
+          "i18n": "duplicate"
+        },
+        {
+          "name": "author",
+          "widget": "hidden",
+          "default": "Sharon R. Deng, MBA",
+          "i18n": "duplicate"
+        },
+        {
+          "name": "published",
+          "label": "Publication date",
+          "widget": "datetime",
+          "type": "date",
+          "default": "{{now}}",
+          "i18n": true
+        },
+        {
+          "name": "updated",
+          "label": "Last reviewed date",
+          "widget": "datetime",
+          "type": "date",
+          "default": "{{now}}",
+          "i18n": true
+        },
+        {
+          "name": "body",
+          "label": "Article",
+          "widget": "markdown",
+          "i18n": true,
+          "hint": "Use Heading 2 and Heading 3 within articles; the page already has a main heading. Include accurate sources and image alternative text."
+        },
+        {
+          "name": "references",
+          "label": "Sources",
+          "widget": "list",
+          "required": false,
+          "i18n": true,
+          "fields": [
+            {
+              "name": "title",
+              "label": "Source title",
+              "widget": "string",
+              "i18n": true
+            },
+            {
+              "name": "url",
+              "label": "Source URL",
+              "widget": "string",
+              "required": false,
+              "i18n": true
+            }
+          ]
+        },
+        {
+          "name": "relatedArticles",
+          "label": "Related article IDs",
+          "widget": "list",
+          "required": false,
+          "i18n": true,
+          "hint": "Optional. Use category/slug for English and zh/category/slug for Chinese; leave empty if unsure."
+        }
+      ]
+    }
+  ]
+}

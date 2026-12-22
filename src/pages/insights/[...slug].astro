@@ -1,4 +1,5 @@
 ---
+import { articleCategoryTitle } from '../../data/articleCategories';
 import { getVisibleArticles } from '../../lib/content';
 import { render, type CollectionEntry } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
@@ -35,7 +36,7 @@ const { Content } = await render(article);
   lang="en"
   title={article.data.title}
   description={article.data.description}
-  category={article.data.category}
+  category={articleCategoryTitle(article.id, article.data.category)}
   categorySlug={article.id.split('/')[0]}
   author={article.data.author}
   published={article.data.published}

@@ -65,6 +65,11 @@ for html in DIST.rglob("*.html"):
     m = Metadata()
     m.feed(html.read_text(encoding="utf-8"))
     pages[route] = m
+    # The static CMS is a separate authenticated editing application, not a public article.
+    if route == '/admin/':
+        if not m.title.strip() or len(m.robots) != 1 or 'noindex' not in m.robots[0] or m.alternates:
+            fail(route, 'CMS must have a title, noindex, and no hreflang links')
+        continue
     expected = ORIGIN + route
     zh = route.startswith("/zh/")
     if m.html_lang != ("zh-Hans" if zh else "en"):

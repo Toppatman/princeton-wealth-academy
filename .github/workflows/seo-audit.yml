@@ -22,6 +22,8 @@ jobs:
         run: npm ci
       - name: Build Astro website
         run: npm run build
+      - name: Audit article CMS configuration
+        run: python3 scripts/audit-cms.py
       - name: Audit rendered SEO metadata
         run: python3 scripts/audit-seo.py
       - name: Audit complete static site

@@ -2,6 +2,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 const excludedPaths = new Set([
+  '/admin/',
+  '/admin/index.html',
   '/zh/insights/language-test/',
 ]);
 

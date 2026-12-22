@@ -85,6 +85,11 @@ if not pages:
 titles, descriptions = defaultdict(list), defaultdict(list)
 link_count = 0
 for route, p in pages.items():
+    # Audit indexing separately from the public-site layout of the CMS application.
+    if route == '/admin/':
+        if not p.title.strip() or not p.noindex:
+            issue(route, 'CMS must have a title and noindex')
+        continue
     if p.title.strip():
         titles[' '.join(p.title.split()).casefold()].append(route)
     else:
