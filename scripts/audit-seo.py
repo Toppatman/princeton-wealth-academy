@@ -65,6 +65,14 @@ for html in DIST.rglob("*.html"):
     m = Metadata()
     m.feed(html.read_text(encoding="utf-8"))
     pages[route] = m
+
+    if route == "/admin/":
+        if not m.title.strip():
+            fail(route, "CMS is missing a page title")
+        if "noindex" not in " ".join(m.robots):
+            fail(route, "CMS must be noindex")
+        continue
+
     expected = ORIGIN + route
     zh = route.startswith("/zh/")
     if m.html_lang != ("zh-Hans" if zh else "en"):

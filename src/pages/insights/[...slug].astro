@@ -1,20 +1,22 @@
 ---
-import { getVisibleArticles } from '../../lib/content';
-import { render, type CollectionEntry } from 'astro:content';
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { getVisibleArticles } from "../../lib/content";
+import { render, type CollectionEntry } from "astro:content";
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleCategoryTitle } from "../../data/articleCategories";
 
 export async function getStaticPaths() {
   const articles = await getVisibleArticles();
   return articles
-    .filter((article) => !article.id.startsWith('zh/'))
+    .filter((article) => !article.id.startsWith("zh/"))
     .map((article) => ({
       params: { slug: article.id },
       props: {
         article,
         related: articles
-          .filter((other) =>
-            !other.id.startsWith('zh/') &&
-            article.data.relatedArticles.includes(other.id)
+          .filter(
+            (other) =>
+              !other.id.startsWith("zh/") &&
+              article.data.relatedArticles.includes(other.id),
           )
           .map((other) => ({
             title: other.data.title,
@@ -25,18 +27,19 @@ export async function getStaticPaths() {
 }
 
 interface Props {
-  article: CollectionEntry<'insights'>;
+  article: CollectionEntry<"insights">;
   related: { title: string; url: string }[];
 }
 const { article, related } = Astro.props;
 const { Content } = await render(article);
 ---
+
 <ArticleLayout
   lang="en"
   title={article.data.title}
   description={article.data.description}
-  category={article.data.category}
-  categorySlug={article.id.split('/')[0]}
+  category={articleCategoryTitle(article.id, article.data.category)}
+  categorySlug={article.id.split("/")[0]}
   author={article.data.author}
   published={article.data.published}
   updated={article.data.updated}

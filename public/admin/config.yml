@@ -1,0 +1,179 @@
+backend:
+  name: github
+  repo: Toppatman/princeton-wealth-academy
+  branch: main
+
+publish_mode:
+  type: editorial_workflow
+  direct_publish: false
+  direct_asset_changes: false
+  allow_incomplete_drafts: false
+
+media_folder: public/images/articles
+public_folder: /images/articles
+
+# Shared article fields
+fieldsets:
+  article_fields:
+    - label: Title
+      name: title
+      widget: string
+
+    - label: Description
+      name: description
+      widget: text
+
+    - label: Author
+      name: author
+      widget: hidden
+      default: "Sharon R. Deng, MBA"
+
+    - label: Draft
+      name: draft
+      widget: boolean
+      default: true
+
+    - label: Publication Date
+      name: published
+      widget: datetime
+      type: date
+      default: "{{now}}"
+
+    - label: Last Updated
+      name: updated
+      widget: datetime
+      type: date
+      default: "{{now}}"
+
+    - label: Article Content
+      name: body
+      widget: markdown
+
+    - label: References
+      name: references
+      widget: list
+      required: false
+      fields:
+        - { label: Title, name: title, widget: string }
+        - { label: URL, name: url, widget: string, required: false }
+
+    - label: Related Articles
+      name: relatedArticles
+      widget: list
+      required: false
+
+# Education collections
+ccollections:
+  - name: retirement
+    label: Retirement
+    folder: src/content/insights/{{locale}}/retirement
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: "{{title}}"
+    i18n: true
+    fields:
+      - include: article_fields
+      - { name: category, widget: hidden, default: Retirement, i18n: duplicate }
+
+  - name: investments-asset-allocation
+    label: Investments & Asset Allocation
+    folder: src/content/insights/{{locale}}/investments-asset-allocation
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: "{{title}}"
+    i18n: true
+    fields:
+      - include: article_fields
+      - {
+          name: category,
+          widget: hidden,
+          default: "Investments & Asset Allocation",
+          i18n: duplicate,
+        }
+
+  - name: tax-education
+    label: Tax Education
+    folder: src/content/insights/{{locale}}/tax-education
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: "{{title}}"
+    i18n: true
+    fields:
+      - include: article_fields
+      - {
+          name: category,
+          widget: hidden,
+          default: Tax Education,
+          i18n: duplicate,
+        }
+
+  - name: insurance-risk-management
+    label: Insurance & Risk Management
+    folder: src/content/insights/{{locale}}/insurance-risk-management
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: "{{title}}"
+    i18n: true
+    fields:
+      - include: article_fields
+      - {
+          name: category,
+          widget: hidden,
+          default: "Insurance & Risk Management",
+          i18n: duplicate,
+        }
+
+  - name: long-term-care
+    label: Long-Term Care
+    folder: src/content/insights/{{locale}}/long-term-care
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: "{{title}}"
+    i18n: true
+    fields:
+      - include: article_fields
+      - {
+          name: category,
+          widget: hidden,
+          default: Long-Term Care,
+          i18n: duplicate,
+        }
+
+  - name: estate-legacy-planning
+    label: Estate & Legacy Planning
+    folder: src/content/insights/{{locale}}/estate-legacy-planning
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: "{{title}}"
+    i18n: true
+    fields:
+      - include: article_fields
+      - {
+          name: category,
+          widget: hidden,
+          default: "Estate & Legacy Planning",
+          i18n: duplicate,
+        }
+
+  - name: college-funding
+    label: College Funding
+    folder: src/content/insights/{{locale}}/college-funding
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: "{{title}}"
+    i18n: true
+    fields:
+      - include: article_fields
+      - {
+          name: category,
+          widget: hidden,
+          default: College Funding,
+          i18n: duplicate,
+        }
